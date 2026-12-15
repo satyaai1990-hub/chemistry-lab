@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemistry Reaction Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="header">
+          <div class="logo">
+            <span class="logo-dot"></span>
+            ChemLab 2D
+          </div>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search molecules...">
+          </div>
+          <button class="btn btn-secondary quiz-toggle-btn" style="margin-top:12px;padding:8px 14px;font-size:0.8rem;width:auto;">🧪 Quiz</button>
+        </div>
+
+      <div class="nav-section">Reactant Library</div>
+      <div class="molecule-list" id="reactionMoleculeList"></div>
+    </aside>
+
+    <main class="main">
+      <div class="canvas-wrapper">
+        <canvas id="reactionCanvas" class="reaction-canvas"></canvas>
+
+        <div class="reaction-overlay" id="reactionOverlay">
+          <h2 id="reactionName">Reaction Lab</h2>
+          <div class="equation" id="equationDisplay">Drag reactants onto the canvas</div>
+          <div class="medium-display" id="mediumDisplay"></div>
+          <div class="laws-display" id="lawsDisplay"></div>
+          <div class="balance-status" id="balanceStatus">—</div>
+        </div>
+
+        <div class="canvas-controls">
+          <button class="btn btn-danger" id="clearLab">Clear Lab</button>
+          <button class="btn btn-secondary" id="balanceEq">Balance Equation</button>
+          <button class="btn btn-success" id="runReaction">Run Reaction</button>
+        </div>
+      </div>
+
+      <aside class="presets-panel">
+        <div class="section-title">Reaction Presets</div>
+        <div class="preset-list" id="presetList"></div>
+
+        <div class="section-title" style="margin-top:24px;">Element Key</div>
+        <div class="element-legend" id="elementLegend"></div>
+      </aside>
+
+      <aside class="quiz-panel" id="quizPanel">
+        <div class="quiz-header">
+          <div class="quiz-title">Chemistry Quiz <span id="quizClassBadge" class="quiz-class-badge"></span></div>
+          <button class="quiz-close-btn" id="quizCloseBtn">✕</button>
+        </div>
+        <div class="quiz-score">
+          <span id="quizScore">Score: 0</span>
+          <span id="quizProgress">Question 1 of 1</span>
+        </div>
+        <div class="quiz-filter">
+          <button class="quiz-filter-btn active" data-type="">All</button>
+          <button class="quiz-filter-btn" data-type="equation">Equation</button>
+          <button class="quiz-filter-btn" data-type="product">Product</button>
+          <button class="quiz-filter-btn" data-type="reactant">Reactant</button>
+          <button class="quiz-filter-btn" data-type="type">Reaction Type</button>
+        </div>
+        <div class="quiz-body">
+          <div id="quizQuestion">Loading question...</div>
+          <div id="quizOptions"></div>
+          <div id="quizFeedback" class="quiz-feedback"></div>
+          <div class="quiz-controls">
+            <button class="btn btn-secondary quiz-prev-btn" id="quizPrevBtn">← Previous</button>
+            <button class="btn btn-primary quiz-next-btn" id="quizNextBtn">Next →</button>
+          </div>
+        </div>
+        <div id="quizReactionInfo"></div>
+      </aside>
+
+      <div class="quiz-class-modal" id="quizClassModal">
+        <div class="quiz-class-modal-backdrop" id="quizClassBackdrop"></div>
+        <div class="quiz-class-modal-content">
+          <div class="quiz-class-modal-header">
+            <div class="quiz-class-modal-title">Select Your Class</div>
+            <button class="quiz-class-modal-close" id="quizClassCloseBtn">✕</button>
+          </div>
+          <div class="quiz-class-modal-subtitle">Choose your class level to get curriculum-matched questions</div>
+          <div class="quiz-class-grid" id="quizClassGrid">
+            <button class="quiz-class-btn" data-class="6">Class 6</button>
+            <button class="quiz-class-btn" data-class="7">Class 7</button>
+            <button class="quiz-class-btn" data-class="8">Class 8</button>
+            <button class="quiz-class-btn" data-class="9">Class 9</button>
+            <button class="quiz-class-btn" data-class="10">Class 10</button>
+            <button class="quiz-class-btn" data-class="11">Class 11</button>
+            <button class="quiz-class-btn" data-class="12">Class 12</button>
+          </div>
+          <div class="quiz-class-counts" id="quizClassCounts"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/molecules.js"></script>
+  <script src="js/reactionLab.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/quiz.js"></script>
+  <script>
+    window.ReactionLab.init();
+    window.UIAPI.renderMoleculeList();
+    window.UIAPI.renderPresets();
+    window.UIAPI.renderElementLegend();
+    window.UIAPI.setupControls();
+    window.QuizAPI.init();
+  </script>
+</body>
+</html>
